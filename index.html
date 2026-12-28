@@ -1,0 +1,414 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Scout · Job search</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#191d31;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}header,nav,.row,.bar,.brand{display:flex;align-items:center;gap:12px}header{background:white;border-bottom:1px solid #e4e6ed;padding:0 5%;height:74px;gap:6vw}.brand{font-size:24px;letter-spacing:-1px;font-weight:760}.brand b{background:#5844e9;color:white;border-radius:12px;padding:6px 8px}nav{height:100%}button,input,select,a{font:inherit;color:inherit;border:none;background:white;padding:12px;border-radius:9px}button,a,select{cursor:pointer;font-weight:550;text-decoration:none}button:hover,a:hover{color:#5943dc;background:#f1efff}nav button{height:100%;border-radius:0;color:#64697d;border-bottom:3px solid transparent}nav .on{color:#5844e9;border-color:currentColor}main{max-width:1300px;margin:auto;padding:32px 5%}h1,h2,h3,p{margin:0}h1{letter-spacing:-1px;font-size:31px}small,.muted{color:#697087;font-size:13px}.end{margin-left:auto}.bar,article,.card,dialog{background:white;border:1px solid #e1e3ec;border-radius:15px}.bar{padding:8px;margin:22px 0;gap:2px;box-shadow:0 3px 8px #25204b05}.bar>*{min-width:0;flex:1;border-left:1px solid #e6e7ee;border-radius:0}.bar input:first-child{flex:2;border:0}.bar button{flex:none;color:#5943dc}section{display:grid;grid-template-columns:39% 1fr;gap:20px;margin-top:15px}aside,article{overflow:auto;height:calc(100vh - 309px);min-height:410px}.card{display:block;width:100%;text-align:left;margin-bottom:10px;padding:18px;font-weight:400}.selected{background:#f2f0ff;border-color:#6752f0;box-shadow:inset 0 0 0 1px #6752f0}.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:#191d31;color:white;font-size:20px;font-weight:bold;flex:none}.card strong{display:block;font-size:16px;margin:13px 0 7px;line-height:1.35}.card small{display:block;line-height:1.5}.chip{background:#eff1f6;border-radius:6px;padding:6px 9px;font-size:12px;color:#545970;display:inline-block;margin:12px 6px 0 0}article{padding:26px}article a{color:#5540d6;padding:0}h2{font-size:25px;letter-spacing:-.6px;margin:20px 0 9px}.actions{margin:22px 0;flex-wrap:wrap}.actions>*{border:1px solid #dedfea;padding:12px 15px}.primary,.primary:hover{background:#5844e9;color:white;border-color:#5844e9}.primary:hover{background:#4634c5}.contact{background:#f4f2ff;padding:17px;border-radius:12px;line-height:1.6}.contact a{display:inline-block;margin-top:6px}h3{margin:24px 0 12px}.description{white-space:pre-wrap;line-height:1.7;color:#43495e;overflow-wrap:anywhere}dialog{width:min(450px,95%)}dialog input,textarea{padding:12px;width:100%;border:1px solid #ddd;margin:8px 0}dialog::backdrop{background:#15193366}#status{color:#387362;background:#e9f7f0;border-radius:20px;padding:7px 12px}#info{margin-top:12px}#back{display:none}
+@media(max-width:800px){header{gap:10px;padding:0 3%}nav{gap:0}nav button{padding:8px;font-size:12px}#status{display:none}.brand{font-size:18px;gap:4px}.bar{display:grid;grid-template-columns:1fr 1fr}.bar>*{border:0}section{display:block}article,aside{height:auto}article{display:none;padding:18px}.detail article,.detail #back{display:block}.detail aside,.detail .bar,.detail #summary,.detail #info,.detail #external,.detail #head{display:none}main{padding:18px 4%}}
+#boards{flex-wrap:wrap;gap:7px;margin:8px 0}#boards a{color:#5143bd;border:1px solid #deddf4;padding:9px 12px;font-size:13px}details{margin:10px 0 20px;color:#636880;font-size:13px}summary{cursor:pointer}#paste{width:100%;margin-top:10px}aside,article{height:calc(100vh - 421px)}@media(max-width:600px){header{height:auto;flex-wrap:wrap;padding-top:10px}nav{height:40px}nav button{padding:6px}}
+#sources button{font-size:12px;padding:7px 10px}#sources .active{color:white;background:#5844e9}.detail #feeds{display:none}#head{flex-wrap:wrap}
+ .links{background:#f4f3ff;border-radius:12px;margin:16px 0;padding:8px 16px;overflow-wrap:anywhere}.links div{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px;padding:11px 0;border-bottom:1px solid #e4e1f9}.links small{min-width:100px}.links button{margin:10px 0 3px}.links p{margin-top:8px}#edit label{display:block;margin-top:9px}#editError{color:#a22}#edit h2{margin-top:0}
+.links a.primary{color:white;padding:10px 12px}#onlyLabel[hidden],.detail #onlyLabel{display:none!important}#geo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}#geo label{display:grid;gap:5px;font-size:12px;color:#606579;font-weight:600;min-width:0}#geo select{min-width:0;width:100%;border:1px solid #dedfea;color:#262940;font-size:14px}#geo select:disabled{opacity:.5}.bar{margin-bottom:12px}@media(max-width:800px){#geo{grid-template-columns:1fr 1fr}.detail #geo{display:none}}</style>
+<header><div class=brand><b>➤</b>Scout</div><nav></nav><small class=end id=status>Connecting…</small></header>
+<main><div class=row id=head><h1>Discover jobs</h1><a href="/Autofill/resume.html" target="_blank" rel=noopener>Résumé autofill ↗</a><button class=end onclick="remoteAI()">Remote AI jobs</button><button onclick="load()">↻ Refresh</button></div>
+<div class=bar><input id=q placeholder="Role, domain, company or recruiter" aria-label=Search><input id=loc placeholder="Location or remote" aria-label=Location><select id=age aria-label=Date><option value=0>Any time</option><option value=1>Last 24 hours</option><option value=7>Last week</option><option value=30>Last month</option></select><select id=firm aria-label=Company><option value="">All companies</option></select><button onclick="resetFilters()">Clear</button></div>
+<div id=geo>
+<label>Country<select id=country><option value="">All countries</option></select></label>
+<label>US state<select id=state><option value="">All US states</option></select></label>
+<label>Work arrangement<select id=mode><option value="">All arrangements</option><option>Remote</option><option>Onsite</option><option>Hybrid</option><option>Unspecified</option></select></label>
+<label>Sort by<select id=order><option value="">Newest first</option><option value=countries>Country A–Z</option><option value=states>US state A–Z</option><option value=modes>Work arrangement A–Z</option></select></label>
+</div><div id=feeds style="margin-bottom:14px"><p id=wdNote hidden class=muted>Workday · Up to 40 recent listings plus 20 AI and 20 remote search results per employer. Dates are approximate.</p><div id=sources class=row style="flex-wrap:wrap;gap:5px"></div>
+<div class=row style="margin-top:7px;flex-wrap:wrap"><button onclick="searchDice()">Search Dice</button><small id=diceNote aria-live=polite></small></div></div>
+<details id=external><summary>Optional job board searches and imports</summary><div class=row id=boards></div><small>Results open on each site. Check location and date filters there, especially on HiringCafe.</small>
+<details><summary>Import job links from these boards</summary>Copy selected results with linked job titles and paste below. Scout stores matching links in this browser. Imported jobs have no verified date, location or employer. Clear those filters to see them.
+<input id=paste placeholder="Paste copied results here" aria-label="Paste job links"><span id=feedback role=status></span></details></details>
+<label id=onlyLabel style="display:flex;align-items:center;gap:6px;margin-bottom:12px;cursor:pointer"><input type=checkbox id=onlyExact onchange="limit=60;render();$('aside').scrollTop=0">Only exact employer links <small id=matched></small></label>
+<div id=summary class=row><b id=count>Fetching openings…</b><small class=end>Newest first ↓</small></div>
+<section><aside></aside><article></article></section><div id=info class=muted></div></main>
+<dialog><form><h2>Apply through Lever</h2><p id=target></p><input name=name required placeholder="Full name"><input name=email type=email required placeholder=Email><input name=phone placeholder=Phone>Résumé (PDF, under 9 MB)<input name=resume type=file accept=".pdf" required><textarea name=comments placeholder="Cover note"></textarea><p id=result></p><button type=button onclick="this.closest('dialog').close()">Cancel</button><button class=primary>Send application</button></form></dialog>
+<dialog id=edit><form id=editForm><h2>Company and recruiter</h2><p id=editTitle></p>
+<label>Company<input id=orgName></label><label>Company domain<input id=domain placeholder="example.com"></label><small>Shared across listings with the same company name. Imported listings are tracked separately.</small>
+<label>Official role URL<input id=roleUrl type=url placeholder="https://example.com/careers/…"></label><label>Recruiter for this role<input id=recruiter placeholder="Full name"></label><label>Recruiter profile URL<input id=profile type=url placeholder="https://www.linkedin.com/in/…"></label><p id=editError role=alert></p><button type=button onclick="this.closest('dialog').close()">Cancel</button><button class=primary>Save locally</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),e=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),tabs=['Discover','Saved','Applied','Imported']
+let jobs=[],list=[],tab=0,current,limit=60,records=JSON.parse(localStorage.scout||'{}')
+async function logApplied(job,applied){
+ try{
+ const {id,company,title}=job
+ const r=await fetch('/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,company,title,applied})})
+ if(!r.ok)throw Error()
+ }catch{alert('Application status saved in this browser only. SQLite unavailable.')}
+}
+async function syncApplied(){
+ try{
+ const data=await (await fetch('/applications')).json()
+ for(const [id,value] of Object.entries(data))(records[id]??={}).Applied=value
+ localStorage.scout=JSON.stringify(records);render()
+ }catch{}
+}
+function flag(k){let r=records[current.id]??={};r[k]=!r[k];if(k==='Applied')logApplied(current,r[k]);if(current.source==='Dice')r.snapshot=r.Saved||r.Applied?current:undefined;localStorage.scout=JSON.stringify(records);render()}
+function resetFilters(){geoReset();$("#onlyExact").checked=false;source='';for(let x of document.querySelectorAll('.bar input,.bar select'))x.value=x.id==='age'?'0':'';limit=60;render()}
+function logo(j){return '<span class=logo style="background:'+({'Ramp':'#51650c','Linear':'#655ad9','Perplexity':'#087881','OpenAI':'#151515','Match Group':'#cc466d'}[j.company]||'#303b58')+'">'+e(j.company[0])+'</span>'}
+function date(j){if(j.posted)return e(j.posted);return j.date?new Date(j.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Undated'}
+const sites=[
+ ['LinkedIn','linkedin.com','/jobs/search/',/\/jobs\/view\//],
+ ['ZipRecruiter','ziprecruiter.com','/jobs-search',/\/jobs\/|\/c\/.*\/Job\/|\/k\/j\/|\/job\//i],
+ ['Dice','dice.com','/jobs',/\/job-detail\//],
+ ['HiringCafe','hiring.cafe','/',/\/job\/|[?&]job=/],
+ ['Indeed','indeed.com','/jobs',/\/viewjob|[?&](vjk|jk)=/],
+ ['Glassdoor','glassdoor.com','/Job/jobs.htm',/jobListing|job-listing|[?&]jl=/i]
+]
+const stateNames='Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming'.split('|')
+const stateCodes='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ')
+const regions=new Intl.DisplayNames(['en'],{type:'region'})
+const countryNames=new Map()
+for(const code of 'US CA GB FR DE IE IN BR JP AU KR IL ES NL PL SE CH IT SG TW CN MX AT BE PT DK NO FI CZ RO HU AR CL CO PE NZ ID PH MY TH VN HK AE SA ZA EG NG KE TR UA PK BG RS HR LT EE LV GR QA LU IS BD CR UY SK SI CY MT KW BH MA EC DO PA PR'.split(' '))countryNames.set(regions.of(code).toLowerCase(),regions.of(code))
+countryNames.set('hong kong','Hong Kong');countryNames.set('bucharest','Romania');countryNames.set('ksa','Saudi Arabia');countryNames.set('nottingham','United Kingdom')
+const US='United States',unk='Unspecified'
+const places={
+ 'United Kingdom':'london|manchester|edinburgh|uk|gb|england',
+ Canada:'toronto|vancouver|montreal|montréal|ontario|québec|quebec|british columbia|calgary',
+ Germany:'berlin|munich|hamburg|frankfurt',India:'bangalore|bengaluru|hyderabad|pune|mumbai|new delhi|gurugram|noida|chennai',Ireland:'dublin|ie',Japan:'tokyo|osaka',Australia:'sydney|melbourne|brisbane',France:'paris|lyon',Netherlands:'amsterdam',Brazil:'são paulo|sao paulo',Serbia:'belgrade',Sweden:'stockholm',Israel:'tel aviv',Poland:'warsaw',Spain:'madrid|barcelona','South Korea':'seoul|korea',Switzerland:'zurich|zürich',China:'beijing|shanghai',Mexico:'mexico city','United Arab Emirates':'dubai|uae',Taiwan:'taipei',Italy:'milan',Portugal:'lisbon',Singapore:'singapore', [US]:'usa|us|u.s.|u.s.a.|united states of america'}
+for(const [name,values] of Object.entries(places))for(const v of values.split('|'))countryNames.set(v,name)
+const cityState={CA:'san francisco|san francisco bay area|bay area|sf|san jose|santa clara|san diego|los angeles|mountain view|palo alto|san mateo|sunnyvale|menlo park|foster city|irvine|san bruno|oakland|redwood city|san ramon|cupertino|santa monica',NY:'new york city|nyc|brooklyn',TX:'austin|dallas|houston|plano',IL:'chicago',GA:'atlanta',MA:'boston',WA:'seattle|bellevue|redmond',DC:'washington dc|washington d.c.|d.c.',CO:'denver|boulder',UT:'lehi|salt lake city',FL:'miami',PA:'philadelphia|pittsburgh',AZ:'phoenix',NC:'raleigh|charlotte',VA:'mclean|arlington'}
+const stateMap=new Map(stateNames.map(x=>[x.toLowerCase(),x]))
+for(const [code,names] of Object.entries(cityState))for(const n of names.split('|'))stateMap.set(n,stateNames[stateCodes.indexOf(code)])
+function geo(j){
+ if(j.geo)return j.geo
+ let countries=new Set(),states=new Set(),modes=[]
+ const labels=[j.location,...(j.otherLocations||[])]
+ if(j.countryCode)labels.push(j.countryCode)
+ if(['USA','US',US].includes(j.countryCode)&&j.region)labels.push(j.region)
+ for(let label of labels){
+  if(!label)continue
+  label=label.replace(/\bUS[- ]Remote\b/gi,'US').replace(/\bUS-/g,'US, ').replace(/\bCA-(?:Toronto|Remote)/g,'Canada').replace(/\s+(?:or|and)\s+/gi,'; ').replace(/Washington,? D\.?C\.?/gi,'Washington DC').replace(/\bRemote in (the )?/gi,'').replace(/\bRemote (?=[A-Z])/g,'').replace(/\bUS-(?=[A-Z]{2}\b)/g,'US, ')
+  for(const part of label.split(/[,;|·()\/]|\s+[-–—]\s+/)){
+   const x=part.trim(),key=x.toLowerCase()
+   if(!key)continue
+   if(countryNames.has(key)){countries.add(countryNames.get(key));continue}
+   const st=stateMap.get(key)||stateNames[stateCodes.indexOf(x)]
+   if(st){countries.add(US);states.add(st)}
+  }
+ }
+ let mode=j.mode||''
+ if(j.id.startsWith('cloudflare/')&&j.location.includes(' · '))mode=j.location.split(' · ').pop();else if(j.source==='Greenhouse'||!mode)mode+=' '+j.location
+ if(/\bremote\b|work from home/i.test(mode))modes.push('Remote')
+ if(/\bon[- ]?site\b|in[- ]office|office[- ]based/i.test(mode))modes.push('Onsite')
+ if(/hybrid/i.test(mode))modes.push('Hybrid')
+ if(!modes.length)modes.push(unk)
+ return j.geo={countries:[...countries].sort(),states:[...states].sort(),modes}
+}
+function refreshGeo(){
+ const all=jobs.map(geo)
+ for(const [id,key,label] of [['country','countries','All countries'],['state','states','All US states']]){
+  const el=$('#'+id),old=el.value,values=[...new Set(all.flatMap(x=>x[key]))].sort()
+  el.innerHTML='<option value="">'+label+'</option>'+values.map(x=>'<option>'+e(x)+'</option>').join('')+'<option>'+unk+'</option>'
+  el.value=[...values,unk].includes(old)?old:''
+ }
+}
+function geoReset(){
+ for(const id of ['country','state','mode','order'])$('#'+id).value=''
+ $('#state').disabled=false
+}
+function refine(rows){
+ const country=$('#country').value,state=$('#state').value,mode=$('#mode').value,order=$('#order').value
+ const ok=(a,v)=>!v||(a.length?a.includes(v):v===unk)
+ const result=rows.filter(j=>{
+  const g=geo(j)
+  return ok(g.countries,country)&&ok(g.states,state)&&ok(g.modes,mode)
+ })
+ if(order){
+  const value=j=>geo(j)[order].filter(x=>x!==unk).sort()[0]||'\uffff'
+  result.sort((a,b)=>value(a)<value(b)?-1:value(a)>value(b)?1:b.date-a.date)
+ }
+ return result
+}
+$('#geo').onchange=ev=>{
+ const country=$('#country'),state=$('#state')
+ if(ev.target===state&&state.value)country.value=US
+ state.disabled=!!country.value&&country.value!==US
+ if(state.disabled)state.value=''
+ if(ev.target===$('#mode')&&$('#loc').value.toLowerCase()==='remote')$('#loc').value=''
+ limit=60;current=null;render();$('aside').scrollTop=$('article').scrollTop=0
+}
+
+function remoteAI(){geoReset();$('#mode').value='Remote';source='';if(direct.length)searchDice(true);
+ tab=0;limit=60;document.body.className=''
+ $('#q').value='AI';$('#loc').value='';$('#firm').value='';$('#age').value='0'
+ render();$('aside').scrollTop=$('article').scrollTop=0
+}
+function criteria(){
+ const clean=v=>v.replace(/\bremote\b/gi,' ').replace(/\s+/g,' ').trim()
+ const raw=$('#q').value,where=$('#loc').value
+ return {remote:$('#mode').value==='Remote'||/\bremote\b/i.test(raw+' '+where),term:clean(raw.replace(/\bjobs?\b/gi,' ')),place:clean(where)}
+}
+function matches(j,c){
+ const area=[j.location,...(j.otherLocations||[]),...geo(j).countries,...geo(j).states,...geo(j).modes].join(' ').toLowerCase()
+ if(c.remote&&!geo(j).modes.includes('Remote'))return false
+ if(!c.place.toLowerCase().split(/\s+/).every(w=>area.includes(w)))return false
+ const role=(j.title+' '+j.team).toLowerCase()
+ const text=role+' '+[domain(j),person(j).name,org(j).name,j.company].join(' ').toLowerCase()+' '+j.desc.toLowerCase()
+ return c.term.toLowerCase().split(/\s+/).every(w=>w==='ai'?/\b(ai|ml|machine learning|artificial intelligence)\b/.test(role):text.includes(w))
+}
+function searches(){
+ const {term,place,remote}=criteria()
+ const q=[term,$('#firm').value].filter(Boolean).join(' '),l=place||(remote?'Remote':''),d=+$('#age').value
+ const params=[
+ {keywords:q,location:place,f_WT:remote?'2':'',sortBy:'DD',f_TPR:d?'r'+86400*d:''},
+ {search:q,location:l,days:d,sort:'date'},
+ {q,location:l,'filters.postedDate':({1:'ONE',7:'SEVEN',30:'THIRTY'})[d],sort:'date'},
+ {searchState:JSON.stringify({searchQuery:q,workplaceTypes:remote?['Remote']:undefined,sortBy:'date',dateFetchedPastNDays:d||undefined})},
+ {q,l,fromage:d,sort:'date'},
+ {'sc.keyword':q,locKeyword:l,fromAge:d,sortBy:'date_desc'}
+ ]
+ return sites.map(([name,domain,path],i)=>{
+ const url=new URL(path,'https://'+(i===3?'':'www.')+domain)
+ for(const [k,v] of Object.entries(params[i]))if(v)url.searchParams.set(k,v)
+ return '<a target="_blank" rel="noopener noreferrer" href="'+e(url.href)+'">'+name+' ↗</a>'
+ }).join('')
+}
+let imports=JSON.parse(localStorage.scoutImports||'[]'),direct=[]
+let dice=[],source='',requestNo=0
+async function searchDice(defaults=false){
+ const seq=++requestNo
+ const c=criteria(),keyword=defaults?'AI':c.term||'AI',remote=defaults||c.remote
+ $('#diceNote').textContent='Searching Dice…'
+ try{
+ const response=await fetch('/dice?'+new URLSearchParams({q:keyword,remote:remote?'1':'0'}))
+ if(!response.ok)throw Error()
+ const data=await response.json()
+ if(seq!==requestNo)return
+ dice=data.jobs
+ $('#diceNote').textContent='Dice · '+keyword+(remote?' · Remote':'')+' · Latest '+dice.length+' direct-hire results (max 100). Other filters apply locally.'
+ mergeJobs()
+ }catch{if(seq===requestNo){dice=[];mergeJobs();$('#diceNote').textContent='Dice unavailable. Retry search.'}}
+}
+function selectSource(s){source=s;limit=60;$('#firm').value='';render();$('aside').scrollTop=0}
+function mergeJobs(){
+ jobs=[...imports,...direct,...dice].sort((a,b)=>b.date-a.date)
+ refreshGeo()
+ const previous=$('#firm').value
+ $('#firm').innerHTML='<option value="">All companies</option>'+[...new Set([...direct,...dice].map(j=>j.company))].sort().map(c=>'<option>'+e(c)+'</option>').join('')
+ $('#firm').value=previous
+ render()
+}
+function extract(doc){
+ let added=0
+ for(const a of doc.querySelectorAll('a[href]')){
+ let url
+ try{url=new URL(a.getAttribute('href'))}catch{continue}
+ const site=sites.find(([,domain,,pattern])=>url.protocol==='https:'&&(url.hostname===domain||url.hostname.endsWith('.'+domain))&&pattern.test(url.pathname+url.search))
+ if(!site)continue
+ const title=(a.textContent.trim()||a.getAttribute('aria-label')||a.title||'').replace(/\s+/g,' ').slice(0,220)
+ if(title.length<3)continue
+ const p=url.searchParams
+ const id=site[1]+'/'+(p.get('jk')||p.get('vjk')||p.get('jl')||p.get('job')||p.get('jid')||url.pathname)
+ if(imports.some(j=>j.id===id))continue
+ imports.push({id,title,url:url.href,source:site[0],domain:site[1],company:site[0],date:0,location:'',team:'',mode:'',desc:'',contacts:[],imported:true})
+ added++
+ }
+ return added
+}
+$('#paste').onpaste=ev=>{
+ ev.preventDefault()
+ const html=ev.clipboardData.getData('text/html')
+ const doc=document.implementation.createHTMLDocument('')
+ const template=doc.createElement('template')
+ template.innerHTML=html
+ const n=extract(template.content)
+ if(n){
+ localStorage.scoutImports=JSON.stringify(imports)
+ tab=3;mergeJobs();resetFilters()
+ }
+ $('#feedback').textContent=n?n+' new links imported.':'No new direct job links found. Copy linked titles from the results page.'
+}
+function removeLink(){imports=imports.filter(j=>j.id!==current.id);localStorage.scoutImports=JSON.stringify(imports);mergeJobs()}
+
+function careersPage(j){
+ if(j.imported)return ''
+ const slug=j.id.split('/')[0]
+ const directory={linear:'https://linear.app/careers',openai:'https://openai.com/careers/search/',databricks:'https://www.databricks.com/company/careers/open-positions',stripe:'https://stripe.com/careers/search'}
+ if(directory[slug])return directory[slug]
+ if(j.career&&!j.exact)return j.career
+ return {zoox:'https://zoox.com/careers/',notion:'https://www.notion.com/careers',ramp:'https://ramp.com/careers',perplexity:'https://www.perplexity.ai/hub/careers',palantir:'https://www.palantir.com/careers/open-positions/',matchgroup:'https://mtch.com/careers/',plaid:'https://plaid.com/careers/',spotify:'https://www.lifeatspotify.com/jobs'}[slug]||''
+}
+const directory=JSON.parse(localStorage.scoutDirectory||'{}')
+const companyKey=j=>'org:'+ (j.imported||j.company==='Undisclosed'?j.id:j.company.trim().toLowerCase())
+const roleKey=j=>'job:'+j.id
+const org=j=>directory[companyKey(j)]||{}
+const person=j=>directory[roleKey(j)]||{}
+function safe(value){
+ try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}
+}
+const knownDomains={
+ "Amerit Consulting": "ameritconsulting.com",
+ "Aptino": "aptino.com",
+ "Banner Health": "bannerhealth.com",
+ "Baylor Miraca Genetics Laboratories, LLC": "baylorgenetics.com",
+ "BeyondTrust Software": "beyondtrust.com",
+ "CACI International, Inc.": "caci.com",
+ "CALIBRE": "calibresys.com",
+ "Capital Technology Group, LLC": "capitaltg.com",
+ "Censys": "censys.com",
+ "City of Seattle": "seattle.gov",
+ "First American Financial Corporation": "firstam.com",
+ "Fortive": "fortive.com",
+ "Franciscan Health": "franciscanhealth.org",
+ "GE Vernova": "gevernova.com",
+ "Gilead Sciences, Inc.": "gilead.com",
+ "GitLab": "gitlab.com",
+ "HomeServe": "homeserve.com",
+ "ICF Consulting Group, Inc.": "icf.com",
+ "InOptra Digital Innovations Inc.": "inoptra.com",
+ "Innominds Software": "innominds.com",
+ "Lakshya Technologies Inc.": "lakshya-tech.com",
+ "Lynx Software Technologies": "lynx.com",
+ "Milestone Technologies, Inc.": "milestone.tech",
+ "Netflix, Inc.": "netflix.com",
+ "Nityo Infotech Corporation": "nityo.com",
+ "PTC": "ptc.com",
+ "PaloAlto Networks": "paloaltonetworks.com",
+ "Paylocity Corporation": "paylocity.com",
+ "Radyant Inc.": "radyantinc.com",
+ "SHI International Corporation": "shi.com",
+ "Samsara": "samsara.com",
+ "ScaleHealthTech LLC": "scalehealthtech.com",
+ "St. Jude Childrens Research Hospital": "stjude.org",
+ "Stefanini": "stefanini.com",
+ "Tek Pyramids": "tekpyramids.com",
+ "The Voleon Group": "voleon.com",
+ "Wachter": "wachter.com",
+ "Washington State Department of Transportation": "wsdot.wa.gov"
+}
+
+function domain(j){
+ if(org(j).domain)return org(j).domain
+ if(j.imported)return ''
+ return knownDomains[j.company]||({'Capital One':'capitalone.com','UnitedHealth Group':'unitedhealthgroup.com','CVS Health':'cvshealth.com'})[j.company]||(j.domain||'').replace(/^(www|careers|jobs)\./,'')
+}
+function link(url,label,cls=''){
+ const href=safe(url)
+ return href?`<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${e(href)}">${e(label)} ↗</a>`:''
+}
+function posting(j){
+ return j.posting||j.url||(j.source==='Dice'?'https://www.dice.com/job-detail/'+j.id.split('/')[1]:'')
+}
+async function checkRole(btn){
+ const j=current
+ btn.disabled=true;btn.textContent='Checking Stripe…'
+ try{
+ const data=await (await fetch('/role?id='+encodeURIComponent(j.id))).json()
+ if(data.url)j.employerRole=data.url
+ j.checked=true
+ if(current===j)render()
+ }catch{btn.disabled=false;btn.textContent='Check again'}
+}
+function tracker(j){
+ const d=domain(j),r=person(j),name=org(j).name||(!j.imported?j.company:'')
+ const site=d?'https://'+d:''
+ const query=encodeURIComponent((name||'')+' recruiter '+(j.team||j.title))
+ const evidence=[...new Set([...(j.contacts||[]),...j.desc.split(/\n|(?<=\.) /).filter(x=>/recruiter|talent acquisition|hiring manager/i.test(x)&&/\S+@\S+\.\w+|linkedin\.com\/in\//i.test(x)&&!/fraud|scam|accommodation|privacy|disabilit/i.test(x))])].slice(0,2)
+ const role=j.employerRole
+ const directoryUrl=careersPage(j)
+ const check=j.id.startsWith('stripe/')&&!role&&!j.checked
+ return `<div class="links">
+ <div><small>Company</small>${site?link(site,d):'Domain unknown'} ${!site&&name?link('https://www.google.com/search?q='+encodeURIComponent(name+' official careers'),'Find website'):''}</div>
+ <div><small>Employer role</small>${role?link(role,'View exact role at '+j.company,'primary'):check?'<button onclick="checkRole(this)">Check Stripe for exact role</button>':'No exact link confirmed'} ${r.role?link(r.role,'Your saved URL'):''}</div>
+ ${!role&&directoryUrl?'<div><small>Directory</small>'+link(directoryUrl,'Browse company careers')+'</div>':''}
+ <div><small>Job platform</small>${link(posting(j),j.source+' posting')||'Unavailable'}</div>
+ <div><small>Recruiter</small><span>${r.name||r.profile?e(r.name||'Saved contact')+' '+link(r.profile,'Profile')+' (saved by you)':evidence.length?'Possible contact in posting':'No confirmed contact'}</span>
+ ${name?link('https://www.linkedin.com/search/results/people/?keywords='+query,'Search LinkedIn'):''}</div>
+ ${evidence.map(x=>'<p>'+e(x.slice(0,450))+'</p>').join('')}
+ <button onclick="editContact()">Edit company and recruiter</button></div>`
+}
+let editing
+function editContact(){
+ const j=editing=current,r=person(j)
+ $('#editTitle').textContent=j.title
+ $('#orgName').value=org(j).name||(j.imported?'':j.company)
+ $('#orgName').readOnly=!j.imported
+ $('#domain').value=domain(j)
+ $('#roleUrl').value=r.role||''
+ $('#recruiter').value=r.name||''
+ $('#profile').value=r.profile||''
+ $('#editError').textContent=''
+ $('#edit').showModal()
+}
+$('#editForm').onsubmit=ev=>{
+ ev.preventDefault()
+ const j=editing,raw=$('#domain').value.trim(),site=raw?safe('https://'+raw.replace(/^https?:\/\//i,'')):''
+ const profile=$('#profile').value.trim(),role=$('#roleUrl').value.trim()
+ if((raw&&(!site||!new URL(site).hostname.includes('.')))||(profile&&!safe(profile))||(role&&!safe(role))){
+ $('#editError').textContent='Check the company domain and use HTTPS links.';return}
+ const d=site?new URL(site).hostname:''
+ if(role&&(!d||!(new URL(role).hostname===d||new URL(role).hostname.endsWith('.'+d)))){
+ $('#editError').textContent='Use a role on the company domain or a subdomain.';return}
+ directory[companyKey(j)]={name:$('#orgName').value.trim(),domain:d}
+ directory[roleKey(j)]={name:$('#recruiter').value.trim(),profile,role}
+ localStorage.scoutDirectory=JSON.stringify(directory)
+ $('#edit').close();render()
+}
+async function copyTitle(button){
+ try{await navigator.clipboard.writeText(current.title);button.textContent='Title copied'}catch{prompt('Copy this title',current.title)}
+}
+function render(){
+ $('#feeds').hidden=tab!==0;$('#wdNote').hidden=source!=='Workday'
+ $('#sources').innerHTML=['','Greenhouse','Ashby','Lever','Workday','Dice'].map(s=>`<button class="${source===s?'active':''}" onclick="selectSource('${s}')">${s||'All sources'} · ${jobs.filter(j=>!j.imported&&(!s||j.source===s)).length.toLocaleString()}</button>`).join('')
+
+ $('#boards').innerHTML=searches()
+ $('#external').hidden=tab===1||tab===2
+ $('#summary small').textContent=tab===3?'Copied links':$('#order').value?'Newest within each group':'Newest first · undated last'
+
+ $('nav').innerHTML=tabs.map((t,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="tab='+i+';document.body.className=\'\';resetFilters()">'+t+'</button>').join('')
+ $('h1').textContent=tabs[tab]+' jobs'
+ const c=criteria(),days=+$('#age').value
+ const archived=tab===1||tab===2?Object.values(records).map(r=>r.snapshot).filter(j=>j&&!jobs.some(x=>x.id===j.id)):[]
+ list=[...jobs,...archived].filter(j=>(tab===3?j.imported:tab?records[j.id]?.[tabs[tab]]:!j.imported)&&(!days||Date.now()-j.date<days*86400000)&&(!$('#firm').value||j.company===$('#firm').value)&&(tab||!source||j.source===source)&&matches(j,c))
+ list=refine(list)
+ $('#onlyLabel').hidden=tab===3
+ $('#matched').textContent='('+list.filter(j=>j.employerRole).length.toLocaleString()+' matched)'
+ if(tab!==3&&$('#onlyExact').checked)list=list.filter(j=>j.employerRole)
+ if(!list.includes(current))current=list[0]
+ $('#count').textContent=list.length.toLocaleString()+' openings'
+ $('aside').innerHTML=list.slice(0,limit).map((j,i)=>`<button class="card ${j===current?'selected':''}" onclick="choose(${i})"><span class=row>${logo(j)}<b>${e(j.company)}</b><small class=end>${date(j)}</small></span><strong>${e(j.title)}</strong><small>${e(j.location)}</small>${[geo(j).modes.join(' / '),...geo(j).countries,domain(j)||"Website unverified",j.source,j.employerRole?"Exact employer link":"",person(j).name?"Recruiter saved":"",records[j.id]?.Saved?'★ Saved':'',records[j.id]?.Applied?'✓ Applied':''].filter(Boolean).map(v=>'<span class=chip>'+e(v)+'</span>').join('')}</button>`).join('')+(list.length>limit?'<button onclick="limit+=60;render()">Show more jobs</button>':'')
+ let j=current
+ if(!j){document.body.className='';$('aside').textContent='No matching openings. Try another search.';$('article').innerHTML='';return}
+ $('article').innerHTML=`<button id=back onclick="document.body.className=''">← All results</button><div class=row>${logo(j)}<b>${e(j.company)}</b></div><h2>${e(j.title)}</h2><p class=muted>${e([j.location,...(j.otherLocations||[]),geo(j).states.join(', '),geo(j).countries.join(', '),geo(j).modes.join(' / '),j.team].filter(Boolean).join(' · '))}</p>${tracker(j)}<div class="row actions"><button onclick="copyTitle(this)">Copy job title</button>${j.api&&!records[j.id]?.Applied?'<button onclick="applyJob()">Apply via API</button>':''}<button onclick="flag('Saved')">${records[j.id]?.Saved?'★ Saved':'☆ Save'}</button><button onclick="flag('Applied')">${records[j.id]?.Applied?'✓ Applied · Undo':'Mark applied'}</button></div>${j.imported?'<button onclick="removeLink()">Remove imported link</button>':`<h3>About the role</h3>${j.source==='Workday'&&!j.loaded?'<button onclick="loadDetail(this)">Load full description</button>':''}<div class=description>${e(j.desc)}</div>`}`
+}
+async function loadDetail(btn){
+ const job=current
+ btn.disabled=true;btn.textContent='Loading…'
+ try{
+ const response=await fetch('/detail?id='+encodeURIComponent(job.id))
+ const data=await response.json()
+ if(!data.description)throw Error()
+ job.desc+='\n\n'+data.description;job.loaded=true
+ if(current===job)render()
+ }catch{btn.textContent='Description unavailable. Use the reference below on the company careers page.'}
+}
+function choose(i){current=list[i];render();$('article').scrollTop=0;document.body.className='detail';if(innerWidth<=800)scrollTo(0,0)}
+$('.bar').oninput=()=>{limit=60;render();$('aside').scrollTop=$('article').scrollTop=0;document.body.className=''}
+async function load(){
+ searchDice()
+ $('#status').textContent='Connecting…'
+ try{let data=await (await fetch('/jobs')).json();direct=data.jobs;mergeJobs()
+ $('#status').textContent='● '+new Set(direct.map(j=>j.company)).size+' employers + Dice'
+ $('#info').textContent='Checked '+new Date(data.time*1000).toLocaleTimeString()+' · Cached for 10 minutes · Dates reflect publication or creation. '+(data.failed.length?'Unavailable boards · '+data.failed.join(', '):'')
+ render()}catch{$('#status').textContent='Offline';$('#info').textContent='Start Launch.command and open http://127.0.0.1:8742.'}}
+function applyJob(){
+ const p=JSON.parse(localStorage.scoutResume||'{}')
+ const f=$('form');f.reset()
+ for(const k of ['name','email','phone'])f.elements[k].value=(k==='name'?p.full:p[k])||''
+ $('#target').textContent=current.company+' · '+current.title;$('#result').textContent='';$('dialog').showModal()}
+$('form').onsubmit=async ev=>{
+ ev.preventDefault();let form=ev.target,fd=new FormData(form),job=current
+ if(fd.get('resume').size>=9000000)return $('#result').textContent='Choose a smaller file.'
+ form.querySelector('.primary').disabled=true
+ try{let r=await fetch('/apply/'+job.id,{method:'POST',body:fd});if(!(await r.json()).ok)throw Error()
+ ;(records[job.id]??={}).Applied=true;logApplied(job,true);localStorage.scout=JSON.stringify(records);form.reset();$('dialog').close();render();alert('Lever confirmed your application.')}
+ catch{$('#result').textContent='Submission unconfirmed. Check with the employer before retrying.'}
+ finally{form.querySelector('.primary').disabled=false}}
+if(typeof window!=='undefined'){
+ window.addEventListener('hashchange',()=>{if(location.hash==='#remote-ai')remoteAI();if(location.hash==='#employer-links'){tab=0;resetFilters();$('#onlyExact').checked=true;document.body.className='';render()}})
+ if(location.hash==='#remote-ai')remoteAI()
+ if(location.hash==='#employer-links')$('#onlyExact').checked=true
+}
+mergeJobs();load();syncApplied()
+</script></html>

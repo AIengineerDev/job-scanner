@@ -1,0 +1,11 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Scout · Résumé</title><link rel=stylesheet href="style.css"><main>
+<header>➤ Scout <a id=back href="/">Back to jobs</a></header>
+<h1>Résumé autofill</h1><p>Choose a résumé, review the extracted fields, then save the profile on this device. Importing replaces the draft. The original file stays on your computer.</p>
+<section><input id=file type=file accept=".pdf,.docx,.txt" aria-label="Choose résumé">
+<details><summary>Paste or correct résumé text</summary><textarea id=text rows=8 aria-label="Résumé text"></textarea><button id=parse>Extract fields</button></details>
+<small>Text PDFs, DOCX and TXT. For scans, paste recognized text. Check names, dates, and job order before saving.</small></section>
+<section><h2>Profile</h2><div id=personal class=grid></div></section>
+<section><div class=row><h2>Experience</h2><button id=addwork>Add job</button></div><div id=work></div></section>
+<section><div class=row><h2>Education</h2><button id=addschool>Add school</button></div><div id=school></div></section>
+<section id=setup><h2>Use on application websites</h2><p>In Chrome, open chrome://extensions, enable Developer mode and choose Load unpacked. Select the Autofill folder beside Scout’s app.py.</p><p>Open this profile page in Chrome, save it, then choose Import from Scout in the extension. Or import the résumé directly in the extension’s Profile page. Each browser has separate local storage.</p><p>On an application page open the extension, review the proposed values and fill selected fields. Sites can read values as soon as they are filled. Attach files and submit yourself.</p></section>
+<footer><button id=clear>Delete profile</button><small role=status id=notice></small><button class=primary id=save>Save profile</button></footer></main><script type=module src="resume.mjs"></script></html>

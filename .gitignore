@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+*.sqlite*
+*.db*
+*.zip
+*.pdf
+*.doc
+*.docx
+*.pem
+*.key
+*.log
+work/
